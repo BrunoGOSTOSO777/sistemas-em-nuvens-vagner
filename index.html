@@ -1,68 +1,21 @@
- <!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta CEP - ViaCEP</title>
+    <title>Consulta de CNPJ</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Consulta CEP - ViaCEP</h1>
-        <input type="text" id="cep" placeholder="Digite o CEP (8 dígitos)">
-        <button onclick="buscarCEP()">Buscar</button>
-        <div id="resultado"></div>
-    </div>
 
-    <script>
-        function buscarCEP() {
-            // O código JavaScript será inserido aqui
-        }
-    </script>
+<div class="container">
+    <h2>Consulta de CNPJ</h2>
+    <input type="text" id="cnpj" placeholder="Digite apenas os números do CNPJ">
+    <button onclick="consultar()">Consultar Empresa</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
-
-<script>
-        function buscarCEP() {
-            // Pegando o valor e removendo traços caso o usuário digite
-            let cep = document.getElementById('cep').value.replace(/\D/g, '');
-            const resultadoDiv = document.getElementById('resultado');
-
-            // Validação simples para ver se tem 8 números
-            if (cep.length !== 8) {
-                resultadoDiv.innerHTML = '<p style="color: red;">Por favor, digite um CEP válido (8 números).</p>';
-                return;
-            }
-
-            // Mostra mensagem de carregamento
-            resultadoDiv.innerHTML = '<p>Buscando...</p>';
-
-            // Construir a URL da API ViaCEP
-            const url = `https://viacep.com.br/ws/${cep}/json/`;
-
-            // Fazer a requisição usando fetch
-            fetch(url)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Erro na requisição: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    if (data.erro) {
-                        resultadoDiv.innerHTML = '<p style="color: red;">CEP não encontrado.</p>';
-                    } else {
-                        resultadoDiv.innerHTML = `
-                            <p><strong>CEP:</strong> ${data.cep}</p>
-                            <p><strong>Logradouro:</strong> ${data.logradouro}</p>
-                            <p><strong>Bairro:</strong> ${data.bairro}</p>
-                            <p><strong>Cidade:</strong> ${data.localidade}</p>
-                            <p><strong>Estado:</strong> ${data.uf}</p>
-                        `;
-                    }
-                })
-                .catch(error => {
-                    resultadoDiv.innerHTML = `<p style="color: red;">Erro ao buscar CEP: ${error.message}</p>`;
-                });
-        }
-    </script>
